@@ -1,9 +1,11 @@
 from stack import stack
+import traceback
 
 def posFixedCalc(expression):
     try:
         sOperations = stack(10)
         lastStop = 0
+        finalResult = 0
 
         for i in range(len(expression)):
             if expression[i] == '.':
@@ -11,19 +13,44 @@ def posFixedCalc(expression):
                 lastStop = i + 1
 
             if expression[i] in '+-*/':
-                sOperations.push(expression[i])
                 lastStop = i + 1
 
-                # implement expression resolution later and external test file read
+                operator = expression[i]
+                b = int(sOperations.pull())
+                a = int(sOperations.pull())
 
-        # while not sOperations.isEmpty():
-        #     print(sOperations.pull())
+                result = 0
 
-        return 0
-    except TypeError:
-        print(TypeError)
+                match operator:
+                    case '+':
+                        result = a + b
+                    case '-':
+                        result = a - b
+                    case '*':
+                        result = a * b
+                    case '/':
+                        result = a / b
+
+                sOperations.push(result)
+
+                finalResult = result
+
+        return finalResult
+    except TypeError as tErr:
+        tb = traceback.extract_tb(tErr.__traceback__)\
+
+        print("Type:", type(tErr).__name__)
+        print("Message:", str(tErr))
+        print("Line:", tb[-1].lineno)
+        print("Function:", tb[-1].name)
+
         return -2
-    except:
+    except Exception as err:
+        tb = traceback.extract_tb(err.__traceback__)\
+        
+        print("Type:", type(err).__name__)
+        print("Message:", str(err))
+        print("Line:", tb[-1].lineno)
+        print("Function:", tb[-1].name)
+
         return -1
-    
-posFixedCalc("98765.76543.-54321.32109.-*")
